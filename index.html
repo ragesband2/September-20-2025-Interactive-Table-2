@@ -1,0 +1,224 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Table</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        h1 {
+            text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: white;
+            margin: 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .clickable {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .image-container img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 50%;
+            transition: all 2s ease;
+        }
+        
+        .text-content {
+            display: none;
+            padding: 10px;
+            background-color: #e6f7ff;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        
+        .glow-effect {
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #0073e6, 0 0 20px #0073e6; }
+            to { box-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #0073e6, 0 0 40px #0073e6; }
+        }
+        
+        .color-transition {
+            animation: colorChange 2s infinite alternate;
+        }
+        
+        @keyframes colorChange {
+            0% { filter: hue-rotate(0deg) saturate(100%); }
+            25% { filter: hue-rotate(90deg) saturate(150%); }
+            50% { filter: hue-rotate(180deg) saturate(200%); }
+            75% { filter: hue-rotate(270deg) saturate(150%); }
+            100% { filter: hue-rotate(360deg) saturate(100%); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Interactive Table</h1>
+        <table id="interactiveTable">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-name="Reinalyn">
+                    <td class="name">Reinalyn</td>
+                    <td class="description">Pentagon warrior, always supportive and caring.</td>
+                    <td class="action">
+                        <div class="clickable image-container">
+                            <img src="https://picsum.photos/seed/reinalyn/80/80.jpg" alt="Reinalyn">
+                            <div class="text-content">
+                                <p>Welcome! I'm Reinalyn, your trusted companion through life's journey.</p>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr data-name="Pearl">
+                    <td class="name">Pearl</td>
+                    <td class="description">Loyal friend who brings joy and positivity.</td>
+                    <td class="action">
+                        <div class="clickable image-container">
+                            <img src="https://picsum.photos/seed/pearl/80/80.jpg" alt="Pearl">
+                            <div class="text-content">
+                                <p>Hello there! Pearl here, ready to brighten your day with my smile!</p>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr data-name="Veronica">
+                    <td class="name">Veronica</td>
+                    <td class="description">Intelligent and wise, always offering good advice.</td>
+                    <td class="action">
+                        <div class="clickable image-container">
+                            <img src="https://picsum.photos/seed/veronica/80/80.jpg" alt="Veronica">
+                            <div class="text-content">
+                                <p>Greetings! Veronica speaking, let's explore wisdom together.</p>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr data-name="Ricel">
+                    <td class="name">Ricel</td>
+                    <td class="description">Your long-time friend since grade school, always reliable.</td>
+                    <td class="action">
+                        <div class="clickable image-container">
+                            <img src="https://picsum.photos/seed/ricel/80/80.jpg" alt="Ricel">
+                            <div class="text-content">
+                                <p>Hi! Ricel here, your steadfast friend through thick and thin.</p>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr data-name="Reychelle">
+                    <td class="name">Reychelle</td>
+                    <td class="description">College buddy who became family, always there for you.</td>
+                    <td class="action">
+                        <div class="clickable image-container">
+                            <img src="https://picsum.photos/seed/reychelle/80/80.jpg" alt="Reychelle">
+                            <div class="text-content">
+                                <p>Hello friend! Reychelle here, let's make memories together.</p>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const clickableElements = document.querySelectorAll('.clickable');
+            
+            clickableElements.forEach(element => {
+                element.addEventListener('click', function() {
+                    // Get the associated text content
+                    const textContent = this.querySelector('.text-content');
+                    const image = this.querySelector('img');
+                    
+                    // Toggle text visibility
+                    if (textContent.style.display === 'none' || textContent.style.display === '') {
+                        textContent.style.display = 'block';
+                        
+                        // Add visual effects
+                        image.classList.add('color-transition', 'glow-effect');
+                        
+                        // Speak the text
+                        speakText(textContent.textContent.trim());
+                        
+                        // Change colors repeatedly
+                        changeColorsRepeatedly(image);
+                    } else {
+                        textContent.style.display = 'none';
+                        image.classList.remove('color-transition', 'glow-effect');
+                    }
+                });
+            });
+            
+            function speakText(text) {
+                if ('speechSynthesis' in window) {
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.rate = 0.8;
+                    utterance.pitch = 1;
+                    speechSynthesis.speak(utterance);
+                }
+            }
+            
+            function changeColorsRepeatedly(element) {
+                let hue = 0;
+                const interval = setInterval(() => {
+                    hue = (hue + 30) % 360;
+                    element.style.filter = `hue-rotate(${hue}deg) saturate(150%)`;
+                }, 500);
+                
+                // Stop color changes after 10 seconds
+                setTimeout(() => {
+                    clearInterval(interval);
+                    element.style.filter = '';
+                }, 10000);
+            }
+        });
+    </script>
+</body>
+</html>
